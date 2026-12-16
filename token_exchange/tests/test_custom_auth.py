@@ -82,7 +82,7 @@ class CustomAuthClassTests(TestCase):
             service__api_root="http://external-api-with-token-exchange.org/"
         )
         submission = SubmissionFactory.create(auth_info__plugin=auth_plugin.identifier)
-        cache.set(f"accesstoken:{submission.uuid}", submission)
+        cache.set(f"accesstoken:{submission.uuid}", submission.pk)
         with requests_mock.mock() as m:
             m.get(external_api_url)
             m.post(
